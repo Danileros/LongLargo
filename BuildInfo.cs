@@ -23,7 +23,7 @@ namespace LongLargo
 		public const string Author                          = "Danileros";
 		/// <summary>Current version</summary>
 		/// <value>This should always be <see href="https://semver.org">Semantic Versioning</see></value>
-		public const string Version                         = "1.2.0";
+		public const string Version                         = "1.2.1";
 		/// <summary>Name used on GUI's, like ModSettings</summary>
 		public const string GuiName                         = "Long Largo";
 		/// <summary>The minimum Melon Loader version that your mod requires</summary>
@@ -50,7 +50,7 @@ namespace LongLargo
 		/// <para>This must be a link to a file, not a site</para>
 		/// </remarks>
 		/// <example>https://github.com/Arkhorse/FuelManager/releases/download/latest/FuelManager.dll</example>
-		public const string DownloadLink                    = "https://github.com/Danileros/LongLargo/releases";
+		public const string DownloadLink                    = "https://github.com/Danileros/LongLargo/releases/download/" + Version + "/LongLargo" + Version + ".zip";
 		/// <summary>Copyright info</summary>
 		/// <remarks>When updating the year, use the StartYear-CurrentYear format eg(Copyright © 2020-2024)</remarks>
 		public const string Copyright                       = "Copyright © 2026";
