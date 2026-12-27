@@ -11,7 +11,11 @@ namespace LongLargo;
 
 public class Main : MelonMod
 {
+    internal static string FolderName { get; } = "LongLargo";
+    internal static string FolderPath { get; } = Application.dataPath + "/../Mods/" + FolderName;
+
     private string _previousSceneName;
+    private GameObject _csmmParent;
     
     // To get soundtracks
     public static IPlaylistManager PlaylistManager { get; private set; }
@@ -24,6 +28,8 @@ public class Main : MelonMod
     
     public static DebugManagerProxy DebugManager { get; private set; }
     
+    public static ILocationsMappingManager LocationsMappingManager { get; private set; }
+    
     public static LoggerProxy<Main> Logger { get; } = new LoggerProxy<Main>();
 
     public override void OnInitializeMelon()
@@ -35,6 +41,7 @@ public class Main : MelonMod
         PlaylistManager = new PlaylistManager();
         AudioPlayer = new AudioPlayer();
         PackCombatManager = new PackCombatManager(EPackProximityRange.Default);
+        LocationsMappingManager = new LocationsMappingManager();
         AddConsoleCommands();
     }
 
@@ -79,6 +86,12 @@ public class Main : MelonMod
             Main.AudioPlayer.StopIfSituation(SituationTypeExtensions.GetExplorations(), 1f);
         }
 
+        if (SceneMusicManager.instance == null)
+        {
+            _csmmParent = new GameObject("CustomMusicManagerObject");
+            _csmmParent.AddComponent<ExplorationMusicManager>();
+        }
+        
         base.OnSceneWasLoaded(buildIndex, sceneName);
     }
 
@@ -212,8 +225,29 @@ public class Main : MelonMod
     
     private static void CommandPlayNext()
     {
+        var situation = SituationTypeExtensions.GetExplorationSituation();
         var (soundtrack, _)
-            = PlaylistManager.GetExplorationSoundtrack(SituationTypeExtensions.GetExplorationSituation(),true);
+            = PlaylistManager.GetExplorationSoundtrack(situation,true);
+
+        if (SettingsManager.Settings.ExplorationBuildingOutdoorsTrackEnabled
+            && (soundtrack == null || soundtrack == Main.PlaylistManager.LongSilence)
+            && ScenesHelper.GetLocationType(GameManager.m_ActiveScene).HasFlag(FLocationType.Building))
+        {
+            try
+            {
+                var region = GameManager.TryGetCurrentRegionName();
+                if (!string.IsNullOrEmpty(region))
+                {
+                    (soundtrack, _) = Main.PlaylistManager.GetExplorationSoundtrack(situation, region, excludeVanillaMusic: true);
+                }
+
+            }
+            catch (Exception e)
+            {
+                Main.Logger.Debug($"TryGetCurrentRegionName throws an error: {e.Message}");
+            }
+        }
+        
         AudioPlayer.PlayHard(soundtrack, FSituationType.Disabled);
     }
     

@@ -18,7 +18,7 @@ public static class AkSoundEngineHandler
             case "Play_musicStinger_IR_Discover_Whale":
             case "Play_musicStinger_IR_Enter_Church":
             case "Play_musicStinger_IR_LoadingScreen":
-                Main.Logger.Debug("[AkSoundEngine] Playing short Silence to avoid overlap");
+                Main.Logger.Trace("[AkSoundEngine] Playing short Silence to avoid overlap");
                 Main.AudioPlayer.PlayHard(Main.PlaylistManager.ShortSilence, FSituationType.Disabled, 3f);
                 break;
         }

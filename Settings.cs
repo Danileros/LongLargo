@@ -91,6 +91,10 @@ internal class Settings : JsonModSettings
     [Description("Delay between Exploration soundtracks, percents. Vanilla is 100, recommended is 50.")]
     [Slider(1, 200)]
     public uint ExplorationDelay = 50;
+    
+    [Name("Allow outdoors tracks in buildings")]
+    [Description("When you are inside a building, LL will be able to play music associated with the area where the building is located.")]
+    public bool ExplorationBuildingOutdoorsTrackEnabled = true;
         
     [Name("Suppress Aurora sound effect")]
     [Description("If Yes, Aurora sound effect would not play.")]
@@ -213,6 +217,7 @@ internal class Settings : JsonModSettings
             case EPreset.Vanilla:
                 ExplorationMusicMode = EExplorationMusicMode.Vanilla;
                 ExplorationDelay = 100;
+                ExplorationBuildingOutdoorsTrackEnabled = false;
                 StalkedMode = EStalkedMode.Vanilla;
                 TimberwolfSuppress = true;
                 WeatherMode = EWeatherStingerMode.Vanilla;
@@ -223,6 +228,7 @@ internal class Settings : JsonModSettings
             case EPreset.VanillaNoStalkingWolf:
                 ExplorationMusicMode = EExplorationMusicMode.Vanilla;
                 ExplorationDelay = 100;
+                ExplorationBuildingOutdoorsTrackEnabled = false;
                 StalkedMode = EStalkedMode.Suppress;
                 TimberwolfSuppress = true;
                 WeatherMode = EWeatherStingerMode.Vanilla;
@@ -233,6 +239,7 @@ internal class Settings : JsonModSettings
             case EPreset.Recommended:
                 ExplorationMusicMode = EExplorationMusicMode.Default;
                 ExplorationDelay = 50;
+                ExplorationBuildingOutdoorsTrackEnabled = true;
                 StalkedMode = EStalkedMode.Default;
                 TimberwolfSuppress = false;
                 WeatherMode = EWeatherStingerMode.Default;
@@ -243,6 +250,7 @@ internal class Settings : JsonModSettings
             case EPreset.RecommendedNoStalkingWolf:
                 ExplorationMusicMode = EExplorationMusicMode.Default;
                 ExplorationDelay = 50;
+                ExplorationBuildingOutdoorsTrackEnabled = true;
                 StalkedMode = EStalkedMode.Suppress;
                 TimberwolfSuppress = false;
                 WeatherMode = EWeatherStingerMode.Default;
@@ -253,6 +261,7 @@ internal class Settings : JsonModSettings
             case EPreset.Balanced:
                 ExplorationMusicMode = EExplorationMusicMode.Balanced;
                 ExplorationDelay = 75;
+                ExplorationBuildingOutdoorsTrackEnabled = true;
                 StalkedMode = EStalkedMode.Default;
                 TimberwolfSuppress = false;
                 WeatherMode = EWeatherStingerMode.Balanced;
@@ -263,6 +272,7 @@ internal class Settings : JsonModSettings
             case EPreset.BalancedNoStalkingWolf:
                 ExplorationMusicMode = EExplorationMusicMode.Balanced;
                 ExplorationDelay = 75;
+                ExplorationBuildingOutdoorsTrackEnabled = true;
                 StalkedMode = EStalkedMode.Suppress;
                 TimberwolfSuppress = false;
                 WeatherMode = EWeatherStingerMode.Balanced;
@@ -299,6 +309,7 @@ internal class Settings : JsonModSettings
         SetFieldVisible(nameof(DisableCopyrightedMusic), ModEnabled);
         SetFieldVisible(nameof(ExplorationMusicMode), ModEnabled);
         SetFieldVisible(nameof(ExplorationDelay), ModEnabled);
+        SetFieldVisible(nameof(ExplorationBuildingOutdoorsTrackEnabled), ModEnabled);
         SetFieldVisible(nameof(StalkedMode), ModEnabled);
         SetFieldVisible(nameof(TimberwolfSuppress), ModEnabled);
         SetFieldVisible(nameof(WeatherMode), ModEnabled);

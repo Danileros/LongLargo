@@ -6,7 +6,11 @@ public static class ScenesHelper
 {
     public static bool IsMenu(string sceneName)
     {
-        return sceneName == null /*|| sceneName == "Empty"*/ || sceneName.Contains("Menu") || sceneName.Contains("Boot");
+        return sceneName == null /*|| sceneName == "Empty"*/
+               || sceneName.Contains("Menu")
+               || sceneName.Contains("Boot")
+               || (Main.LocationsMappingManager.TryGetLocationType(sceneName, out var locationType)
+                   && locationType == FLocationType.Disabled);
     }
     
     public static bool IsTales(string sceneName)
@@ -16,7 +20,10 @@ public static class ScenesHelper
     
     public static bool IsSubscene(string sceneName)
     {
-        return sceneName == null || sceneName.Contains("_") || sceneName == "Empty";
+        return !Main.LocationsMappingManager.TryGetLocationType(sceneName, out var locationType)
+               && (string.IsNullOrWhiteSpace(sceneName)
+                   || sceneName.Contains("_")
+                   || sceneName == "Empty");
     }
     
     public static bool IsExplorationBuilding(string sceneName)
@@ -28,6 +35,11 @@ public static class ScenesHelper
     
     public static FLocationType GetLocationType(string sceneName)
     {
+        if (Main.LocationsMappingManager.TryGetLocationType(sceneName, out var locationType))
+        {
+            return locationType;
+        }
+
         if (IsMenu(sceneName) || IsSubscene(sceneName))
         {
             return FLocationType.Disabled;

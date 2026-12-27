@@ -1,0 +1,22 @@
+/*
+File is for mod developer's use.
+This is the Long Largo locations list. Any *.locations.json file overrides manually location type. This is only for locations that LL recognizes incorrect.
+Fields:
+  LocationName - location name (case insensitive).
+  LocationType - sets location type.
+    Possible values:
+    Disabled            Disable LL music at this location
+    Region              Big outdoors regions
+    TransitionZone      Outdoors location used to travel between regions
+    Building            Any indoor location except for caves and mines
+    Cave                Any cave
+    Mine                Any mine
+*/
+{
+  "Mappings": [
+    {
+      "LocationName": "DamTransitionZone",
+      "LocationType": "Building"
+    }
+  ]
+}

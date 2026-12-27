@@ -1,0 +1,86 @@
+/*
+File is for mod developer's use.
+This is the Long Largo locations list. Any *.locations.json file overrides manually location type. This is only for locations that LL recognizes incorrect.
+Fields:
+  LocationName - location name (case insensitive).
+  LocationType - sets location type.
+    Possible values:
+    Disabled            Disable LL music at this location
+    Region              Big outdoors regions
+    TransitionZone      Outdoors location used to travel between regions
+    Building            Any indoor location except for caves and mines
+    Cave                Any cave
+    Mine                Any mine
+*/
+{
+  "Mappings": [
+    {
+      "LocationName": "ModBasements",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModCamperTrailers",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModFishingLodge",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModForsakenShore",
+      "LocationType": "Region"
+    },
+    {
+      "LocationName": "ModMountainPass",
+      "LocationType": "Region"
+    },
+    {
+      "LocationName": "ModOilRig",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModPrecariousCauseway",
+      "LocationType": "TransitionZone"
+    },
+    {
+      "LocationName": "ModPrecariousCavern",
+      "LocationType": "Cave"
+    },
+    {
+      "LocationName": "ModProponentsReach",
+      "LocationType": "Region"
+    },
+    {
+      "LocationName": "ModResearchHabitat",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModRockyThoroughfare",
+      "LocationType": "Region"
+    },
+    {
+      "LocationName": "ModShatteredBunker",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModShatteredMarsh",
+      "LocationType": "Region"
+    },
+    {
+      "LocationName": "ModStoneHouseBase",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModStoneHouseMP",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModStoneHouseSM",
+      "LocationType": "Building"
+    },
+    {
+      "LocationName": "ModTrainShed",
+      "LocationType": "Building"
+    }
+  ]
+}

@@ -85,7 +85,9 @@
 	</PropertyGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Exec Condition="'$(Configuration)'=='Debug'" Command="copy /Y &quot;$(SolutionDir)bin\Debug\net6.0\$(ProjectName).dll&quot; &quot;$(ModsPath)\$(ProjectName).dll&quot;" />
+		<Exec Condition="'$(Configuration)'=='Debug'" Command="copy /Y &quot;$(SolutionDir)\Resources\*.*&quot; &quot;$(ModsPath)\$(ProjectName)\&quot;" />
 		<Exec Condition="'$(Configuration)'=='Release'" Command="if not exist &quot;$(SolutionDir)Release&quot; mkdir &quot;$(SolutionDir)Release&quot;" />
 		<Exec Condition="'$(Configuration)'=='Release'" Command="copy /Y &quot;$(SolutionDir)bin\Release\net6.0\$(ProjectName).dll&quot; &quot;$(SolutionDir)Release\$(ProjectName).dll&quot;" />
+		<Exec Condition="'$(Configuration)'=='Release'" Command="copy /Y &quot;$(SolutionDir)\Resources\*.*&quot; &quot;$(SolutionDir)Release\$(ProjectName)\&quot;" />
 	</Target>
 </Project>

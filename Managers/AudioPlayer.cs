@@ -131,7 +131,7 @@ public class AudioPlayer : IAudioPlayer
     public void Stop()
     {
         Main.Logger.Debug("[AudioPlayer] Stopping");
-        Main.Logger.Debug(new System.Diagnostics.StackTrace(true).ToString());
+        Main.Logger.Trace(new System.Diagnostics.StackTrace(true).ToString());
         
         _audioSource.Stop();
         _audioSource.loop = false;

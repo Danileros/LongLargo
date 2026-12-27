@@ -12,9 +12,6 @@ public class PlaylistLoader
     // Different clipmanagers to avoid filename collision.
     private readonly List<AssetBundle> _loadedAssets = new List<AssetBundle>();
     private readonly List<ClipStorage> _loadedClipManagers = new List<ClipStorage>();
-    
-    internal static string FolderName { get; } = "LongLargo";
-    internal static string FolderPath { get; } = Application.dataPath + "/../Mods/" + FolderName;
 
     private readonly JsonSerializerOptions _playlistSerializerOptions =
         new JsonSerializerOptions(JsonSerializerDefaults.General)
@@ -28,9 +25,9 @@ public class PlaylistLoader
 
     public List<SoundtrackInfo> LoadAllSources()
     {
-        if (!Directory.Exists(FolderPath))
+        if (!Directory.Exists(Main.FolderPath))
         {
-            Directory.CreateDirectory(FolderPath);
+            Directory.CreateDirectory(Main.FolderPath);
         }
 
         var loadedSoundtracks = new List<SoundtrackInfo>();
@@ -77,7 +74,7 @@ public class PlaylistLoader
     // Load local soundtracks provided by user.
     private void LoadSoundracksFromDisk(List<SoundtrackInfo> loadedSoundtracks, NAudioLoader nAudioLoader)
     {
-        var soundtrackPaths = Directory.GetFiles(FolderPath, "*.*", SearchOption.TopDirectoryOnly)
+        var soundtrackPaths = Directory.GetFiles(Main.FolderPath, "*.*", SearchOption.TopDirectoryOnly)
             .Where(p =>
             {
                 var ext = Path.GetExtension(p);
@@ -117,7 +114,7 @@ public class PlaylistLoader
     // Load user PlaylistInfo.json and probably update
     private PlaylistInfo LoadLocalPlaylist(string[] soundtrackPaths)
     {
-        var jsonPath = Path.Combine(FolderPath, "PlaylistInfo.json");
+        var jsonPath = Path.Combine(Main.FolderPath, "PlaylistInfo.json");
         PlaylistInfo localPlaylist;
         if (File.Exists(jsonPath))
         {
@@ -176,7 +173,7 @@ public class PlaylistLoader
     {
         var header = @"
 This is the Long Largo Playlist Info. It contains all the tracks that are exists in this folder.
-If you will drop any ogg/wav/mp3 audio file, it will be added to this file automatically on next game start.
+If you will drop any wav/mp3 audio file, it will be added to this file automatically on next game start.
 Note that this file is recreated automatically each game start, so keep in mind changes may be lost if it cannot be parsed.
 Fields:
   Chance - Chance to play (default is 100), higher is more often, 0 is disabled.
@@ -260,14 +257,14 @@ Fields:
         var nAudioLoader = new NAudioLoader();
         try
         {
-            nAudioLoader.LoadLibraries(FolderPath);
+            nAudioLoader.LoadLibraries(Main.FolderPath);
         }
         catch (Exception e)
         {
             Main.Logger.Error(e.ToString());
         }
         
-        var rawPaths = Directory.GetFiles(FolderPath, "*.raw", SearchOption.TopDirectoryOnly);
+        var rawPaths = Directory.GetFiles(Main.FolderPath, "*.raw", SearchOption.TopDirectoryOnly);
         var ilStreams = rawPaths
             .Select(File.ReadAllBytes)
             .Where(x => x.Length != 0)
@@ -294,7 +291,7 @@ Fields:
 
     private void LoadAssetBundlesFromDisk(List<SoundtrackInfo> loadedSoundtracks)
     {
-        var assetsPaths = Directory.GetFiles(FolderPath, "*.unity3d", SearchOption.TopDirectoryOnly);
+        var assetsPaths = Directory.GetFiles(Main.FolderPath, "*.unity3d", SearchOption.TopDirectoryOnly);
         var assets = assetsPaths.Select(AssetBundle.LoadFromFile).Where(x => x != null).ToArray();
         foreach (var assetBundle in assets)
         {

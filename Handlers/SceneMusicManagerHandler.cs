@@ -58,6 +58,7 @@ public class SceneMusicManagerHandler : MonoBehaviour
     [HideFromIl2Cpp]
     public bool PlayExploreMusic()
     {
+        
         if (Main.IsModDisabled())
         {
             return true;
@@ -74,8 +75,16 @@ public class SceneMusicManagerHandler : MonoBehaviour
             return false;
         }
         
+        var excludeVanilla = false;
+        if (_instance.m_ExploreMusicAurora.Count == 0
+            && _instance.m_ExploreMusicDay.Count == 0
+            && _instance.m_ExploreMusicNight.Count == 0)
+        {
+            excludeVanilla = true;
+        }
+        
         var situation = SituationTypeExtensions.GetExplorationSituation();
-        (var soundtrack, var allowVanilla) = Main.PlaylistManager.GetExplorationSoundtrack(situation);
+        (var soundtrack, var allowVanilla) = Main.PlaylistManager.GetExplorationSoundtrack(situation, excludeVanilla);
         
         Main.Logger.Debug($"[SceneMusicManager] Choosing clip {soundtrack?.TrackName ?? "LongSilence"}");
         
@@ -95,6 +104,6 @@ public class SceneMusicManagerHandler : MonoBehaviour
     [HideFromIl2Cpp]
     public string DebugOutput()
     {
-        return $"Next at: {_instance.m_TimeToPlayNextExploreMusic - Time.time}";
+        return $"Next at: {_instance.m_TimeToPlayNextExploreMusic - Time.time:F}";
     }
 }

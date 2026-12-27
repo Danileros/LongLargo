@@ -55,6 +55,14 @@ public class LoggerProxy<T> where T : MelonBase
         Log(message);
     }
     
+    public void Trace(string message)
+    {
+        if (_logDelegate != null)
+        {
+            _logDelegate(message, FlaggedLoggingLevel.Trace, string.Empty);
+        }
+    }
+    
     public void Debug(string message)
     {
         if (_logDelegate != null)

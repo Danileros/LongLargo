@@ -74,14 +74,24 @@ public class PlaylistManager : IPlaylistManager
         }
     }
     
-    public (SoundtrackInfo, bool) GetExplorationSoundtrack(FSituationType situation, bool excludeVanillaMusic = false)
+    public (SoundtrackInfo, bool) GetExplorationSoundtrack(
+        FSituationType situation,
+        bool excludeVanillaMusic = false)
+    {
+        var scene = GameManager.m_ActiveScene;
+        return GetExplorationSoundtrack(situation, scene, excludeVanillaMusic);
+    }
+
+    public (SoundtrackInfo, bool) GetExplorationSoundtrack(
+        FSituationType situation,
+        string scene,
+        bool excludeVanillaMusic = false)
     {
         if (IsVanillaOnly(situation))
         {
             return (Main.PlaylistManager.LongSilence, true);
         }
-        
-        var scene = GameManager.m_ActiveScene;
+
         var locationType = ScenesHelper.GetLocationType(scene);
 
         var soundtracks = _soundtracks

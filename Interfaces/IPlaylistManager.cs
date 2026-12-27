@@ -35,6 +35,12 @@ public interface IPlaylistManager
     (SoundtrackInfo, bool) GetExplorationSoundtrack(FSituationType situation, bool excludeVanillaMusic = false);
 
     /// <summary>
+    /// Gets random exploration clip.
+    /// </summary>
+    /// <returns>(SoundtrackInfo, playVanilla)</returns>
+    (SoundtrackInfo, bool) GetExplorationSoundtrack(FSituationType situation, string scene, bool excludeVanillaMusic = false);
+
+    /// <summary>
     /// Gets random situation soundtrack.
     /// </summary>
     /// <returns>(SoundtrackInfo, playVanilla)</returns>
